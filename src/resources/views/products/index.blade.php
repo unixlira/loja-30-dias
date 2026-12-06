@@ -1,22 +1,28 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produtos</title>
-</head>
-<body style="font-family: sans-serif; max-width: 640px; margin: 40px auto;">
-<h1>Produtos</h1>
+@extends('layouts.loja')
 
-<ul>
-    @foreach ($products as $slug => $product)
-        <li>
-            <a href="{{ route('produtos.show', $slug) }}">{{ $product['nome'] }}</a>
-            · R$ {{ number_format($product['preco'], 2, ',', '.') }}
-        </li>
-    @endforeach
-</ul>
+@section('titulo', 'Produtos')
 
-<p><a href="{{ route('home') }}">← Voltar para o início</a></p>
-</body>
-</html>
+@section('content')
+    <section>
+        <div class="container">
+            <h1>Produtos</h1>
+            <p class="intro">{{ count($products) }} produtos esperando por você.</p>
+
+            <div class="vitrine">
+                @forelse ($products as $slug => $product)
+                    <a href="{{ route('produtos.show', $slug) }}" class="produto">
+                        @if ($product['preco'] >= 150)
+                            <span class="selo">Frete grátis</span>
+                        @endif
+
+                        <h2>{{ $product['nome'] }}</h2>
+                        <p>{{ $product['descricao'] }}</p>
+                        <strong class="preco">R$ {{ number_format($product['preco'], 2, ',', '.') }}</strong>
+                    </a>
+                @empty
+                    <p>Nenhum produto cadastrado ainda.</p>
+                @endforelse
+            </div>
+        </div>
+    </section>
+@endsection
