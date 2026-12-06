@@ -5,18 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="80885c3a-f53b-437b-84a1-773fe7d4c6eb" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/fb6fcd6d-9820-4ad3-a6f9-3bdc4f302380.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/fb6fcd6d-9820-4ad3-a6f9-3bdc4f302380.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/composer.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/package.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/resources/css/app.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/resources/js/app.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/resources/views/home/index.blade.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/resources/views/products/index.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/resources/views/products/index.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/resources/views/products/show.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/resources/views/products/show.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/resources/views/sobre.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/resources/views/sobre.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/resources/views/welcome.blade.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/web.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/web.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/vite.config.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -223,7 +216,7 @@
       <option name="presentableId" value="Default" />
       <updated>1796341845528</updated>
       <workItem from="1796341846795" duration="14804000" />
-      <workItem from="1796496871357" duration="5578000" />
+      <workItem from="1796496871357" duration="7005000" />
     </task>
     <servers />
   </component>
