@@ -6,18 +6,19 @@
     <section>
         <div class="container">
             <h1>Produtos</h1>
-            <p class="intro">{{ count($products) }} produtos esperando por você.</p>
+            <p class="intro">{{ $products->count() }} produtos esperando por você.</p>
 
             <div class="vitrine">
-                @forelse ($products as $slug => $product)
-                    <a href="{{ route('produtos.show', $slug) }}" class="produto">
-                        @if ($product['preco'] >= 150)
+                @forelse ($products as $product)
+                    <a href="{{ route('produtos.show', $product) }}" class="produto">
+                        @if ($product->price >= 150)
                             <span class="selo">Frete grátis</span>
                         @endif
 
-                        <h2>{{ $product['nome'] }}</h2>
-                        <p>{{ $product['descricao'] }}</p>
-                        <strong class="preco">R$ {{ number_format($product['preco'], 2, ',', '.') }}</strong>
+                        <p class="categoria">{{ $product->category->name }}</p>
+                        <h2>{{ $product->name }}</h2>
+                        <p>{{ $product->description }}</p>
+                        <strong class="preco">R$ {{ number_format($product->price, 2, ',', '.') }}</strong>
                     </a>
                 @empty
                     <p>Nenhum produto cadastrado ainda.</p>

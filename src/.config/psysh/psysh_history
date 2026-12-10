@@ -1,0 +1,23 @@
+$kitchen = Category::create(['name' => 'Cozinha', 'slug' => 'cozinha']);
+$kitchen =App\Models\Category::create(['name' => 'Cozinha', 'slug' => 'cozinha']);
+exit
+$kitchen = Category::create(['name' => 'Cozinha', 'slug' => 'cozinha']);]
+$kitchen = Category::create(['name' => 'Cozinha', 'slug' => 'cozinha']);
+$kitchen = App\Model\Category::create(['name' => 'Cozinha', 'slug' => 'cozinha']);
+$kitchen = Category::create(['name' => 'Cozinha', 'slug' => 'cozinha']);
+exit
+exit
+$kitchen = Category::create(['name' => 'Cozinha', 'slug' => 'cozinha']);
+$home = Category::create(['name' => 'Casa', 'slug' => 'casa']);
+$kitchen->products()->create(['name' => 'Cafeteira Elétrica', 'slug' => 'cafeteira-eletrica', 'price' => 189.90, 'stock' => 10, 'description' => 'Faz até 30 xícaras e mantém o café quente por 2 horas.']);
+$kitchen->products()->create(['name' => 'Jogo de Panelas Antiaderente', 'slug' => 'jogo-de-panelas', 'price' => 349.00, 'stock' => 5, 'description' => 'Cinco peças com tampa de vidro, para todo tipo de fogão.']);
+$kitchen->products()->create(['name' => 'Garrafa Térmica 1 Litro', 'slug' => 'garrafa-termica', 'price' => 64.50, 'stock' => 20, 'description' => 'Café quente por 12 horas, água gelada por 24.']);
+$home->products()->create(['name' => 'Luminária de Mesa LED', 'slug' => 'luminaria-de-mesa', 'price' => 79.90, 'stock' => 8, 'description' => 'Três tons de luz e braço que dobra para qualquer lado.']);
+]
+Product::count();
+$kitchen->products->pluck('name');
+$coffee = Product::where('slug', 'cafeteira-eletrica')->first();
+Producs::all();
+Products::all();
+Product::all();
+exit
