@@ -21,3 +21,21 @@ Producs::all();
 Products::all();
 Product::all();
 exit
+use App\Models\Category;
+use App\Models\Product;
+Product::factory()->for(Category::first())->make();
+Product::factory()->for(Category::first())->make();
+Product::factory()->for(Category::first())->make();
+Product::factory()->for(Category::first())->make();
+Product::factory()->for(Category::first())->make();
+Product::factory()->inactive()->for(Category::first())->make();
+Category::count();
+Product::factory()->make();
+Category::count();
+art make:seeder CategorySeeder
+exit
+use App\Models\Category;
+use App\Models\Product;
+Product::count();
+Product::find(1);
+exit
