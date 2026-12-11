@@ -13,7 +13,7 @@ class ProductsController extends Controller
         $products = Product::with('category')
             ->where('active', true)
             ->orderBy('name')
-            ->get();
+            ->paginate(12);
 
         return view('products.index', [
             'products' => $products,
