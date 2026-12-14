@@ -16,7 +16,7 @@ class HomeController extends Controller
         $categories = Category::orderBy('name')->get();
 
         // 8 produtos ativos sorteados para os destaques da semana
-        $highlights = Product::with('category')
+        $highlights = Product::with(['category', 'images'])
             ->where('active', true)
             ->inRandomOrder()
             ->take(8)

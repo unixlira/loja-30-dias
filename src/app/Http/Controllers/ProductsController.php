@@ -14,7 +14,8 @@ class ProductsController extends Controller
         $department = $request->query('departamento');
 
         // Só os produtos ativos, já com a categoria de cada um, em ordem de nome
-        $products = Product::with('category')
+        // with: a categoria e as fotos vêm junto, sem uma consulta por card
+        $products = Product::with(['category', 'images'])
             ->where('active', true)
             ->when($department, function ($query, $slug) {
                 $query->whereHas('category', fn ($category) => $category->where('slug', $slug));
@@ -34,15 +35,20 @@ class ProductsController extends Controller
         // Produto desligado também dá 404, mesmo digitando o endereço
         abort_unless($product->active, 404);
 
-        // Fotos de exemplo, iguais para todo produto. Na Aula 14 entram as fotos de verdade
-        $images = [
-            asset('img/exemplo/foto-1.svg'),
-            asset('img/exemplo/foto-2.svg'),
-            asset('img/exemplo/foto-3.svg'),
-        ];
+        // As fotos do produto, na ordem da galeria: só o endereço de cada uma
+        $images = $product->images->map(fn ($image) => $image->url())->all();
+
+        // Produto ainda sem foto? As fotos de exemplo seguram a galeria
+        if (empty($images)) {
+            $images = [
+                asset('img/exemplo/foto-1.svg'),
+                asset('img/exemplo/foto-2.svg'),
+                asset('img/exemplo/foto-3.svg'),
+            ];
+        }
 
         // Veja também: até 4 produtos ativos do mesmo departamento, menos este
-        $related = Product::with('category')
+        $related = Product::with(['category', 'images'])
             ->where('category_id', $product->category_id)
             ->where('active', true)
             ->where('id', '!=', $product->id)

@@ -133,22 +133,27 @@ docker compose exec app php artisan key:generate
 # 4. Crie as tabelas e encha a loja de produtos de teste
 #    (se der "Connection refused", o MySQL ainda está ligando: espere 20 segundos e rode de novo)
 docker compose exec app php artisan migrate --seed
+
+# 5. Libere as fotos dos produtos para o navegador (cria o atalho public/storage)
+docker compose exec app php artisan storage:link
 ```
 
 Pronto: **http://localhost:8000** 🎉
 
-O que já dá para abrir (até a Aula 13):
+O que já dá para abrir (até a Aula 14):
 
 | Endereço | O que mostra |
 |---|---|
 | `/` | Home com banner, departamentos e o carrossel "Destaques da semana" |
 | `/produtos` | Vitrine com os produtos do banco, em grid e com paginação |
 | `/produtos?departamento=cozinha` | Vitrine filtrada por departamento |
-| `/produtos/jogo-de-panelas` | Página do produto pelo slug: galeria, estoque e "Veja também" |
+| `/produtos/jogo-de-panelas` | Página do produto pelo slug: galeria com fotos do storage, estoque e "Veja também" |
 | `/sobre` | Página Sobre |
 
 > **Dentro x fora do Docker.** O Laravel fala com o banco por `mysql:3306` (rede interna do Docker).
 > O seu editor (PhpStorm, DBeaver, VS Code) conecta de fora, por **`127.0.0.1:3306`**, usuário `loja` e senha `secret`.
+
+> **Fotos dos produtos:** `art loja:foto jogo-de-panelas caminho/da/foto.jpg` corta, reduz para 800 x 800 e guarda no storage.
 
 > **Quer o código de uma aula específica?** Cada aula é um commit (`Dia 10: ...`, `Dia 11: ...`).
 > Veja a lista com `git log --oneline` e volte para uma aula com `git checkout <código do commit>`.

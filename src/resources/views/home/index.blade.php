@@ -44,7 +44,7 @@
                 <div class="carrossel-trilho">
                     @foreach ($highlights as $product)
                         <a href="{{ route('produtos.show', $product) }}" class="card-destaque">
-                            <img src="{{ asset('img/departamentos/' . $product->category->slug . '.svg') }}" alt="" width="120" height="120">
+                            <img src="{{ $product->photoUrl() }}" alt="" width="120" height="120">
                             <span class="categoria">{{ $product->category->name }}</span>
                             <strong>{{ $product->name }}</strong>
                             <span class="preco">R$ {{ number_format($product->price, 2, ',', '.') }}</span>

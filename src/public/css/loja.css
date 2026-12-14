@@ -1369,3 +1369,20 @@ h2 {
         font-size: 1.8rem;
     }
 }
+
+/* =========================================================
+   Fotos dos produtos (Aula 14)
+   Fica no FINAL do arquivo
+   ========================================================= */
+
+/* A foto do card: sempre quadrada. contain mostra a imagem inteira,
+   seja a foto do produto ou o ícone do departamento */
+.produto-foto {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fdf1e8;
+    margin-bottom: 8px;
+}
