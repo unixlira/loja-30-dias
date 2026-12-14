@@ -30,9 +30,30 @@ class ProductsController extends Controller
 
     public function show(Product $product): View
     {
-        // O Laravel busca o produto pelo id da URL; se não existir, dá 404 sozinho
+        // O Laravel busca o produto pelo slug da URL; se não existir, dá 404 sozinho.
+        // Produto desligado também dá 404, mesmo digitando o endereço
+        abort_unless($product->active, 404);
+
+        // Fotos de exemplo, iguais para todo produto. Na Aula 14 entram as fotos de verdade
+        $images = [
+            asset('img/exemplo/foto-1.svg'),
+            asset('img/exemplo/foto-2.svg'),
+            asset('img/exemplo/foto-3.svg'),
+        ];
+
+        // Veja também: até 4 produtos ativos do mesmo departamento, menos este
+        $related = Product::with('category')
+            ->where('category_id', $product->category_id)
+            ->where('active', true)
+            ->where('id', '!=', $product->id)
+            ->inRandomOrder()
+            ->take(4)
+            ->get();
+
         return view('products.show', [
             'product' => $product,
+            'images' => $images,
+            'related' => $related,
         ]);
     }
 }

@@ -137,14 +137,14 @@ docker compose exec app php artisan migrate --seed
 
 Pronto: **http://localhost:8000** 🎉
 
-O que já dá para abrir (até a Aula 12):
+O que já dá para abrir (até a Aula 13):
 
 | Endereço | O que mostra |
 |---|---|
 | `/` | Home com banner, departamentos e o carrossel "Destaques da semana" |
 | `/produtos` | Vitrine com os produtos do banco, em grid e com paginação |
 | `/produtos?departamento=cozinha` | Vitrine filtrada por departamento |
-| `/produtos/1` | Página de um produto |
+| `/produtos/jogo-de-panelas` | Página do produto pelo slug: galeria, estoque e "Veja também" |
 | `/sobre` | Página Sobre |
 
 > **Dentro x fora do Docker.** O Laravel fala com o banco por `mysql:3306` (rede interna do Docker).

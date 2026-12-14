@@ -74,3 +74,26 @@ function startCarousel() {
 }
 
 startCarousel();
+
+// Galeria da página do produto: clicar na miniatura troca a foto grande (Aula 13)
+function startGallery() {
+    const gallery = document.querySelector('.galeria');
+
+    // Página sem galeria? Não faz nada
+    if (!gallery) {
+        return;
+    }
+
+    const photo = gallery.querySelector('.galeria-foto');
+    const thumbs = gallery.querySelectorAll('.galeria-miniaturas button');
+
+    thumbs.forEach((thumb) => thumb.addEventListener('click', () => {
+        // O endereço da foto está guardado no data-foto do botão
+        photo.src = thumb.dataset.foto;
+
+        // Só a miniatura clicada fica marcada
+        thumbs.forEach((other) => other.classList.toggle('ativa', other === thumb));
+    }));
+}
+
+startGallery();
