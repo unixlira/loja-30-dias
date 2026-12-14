@@ -125,47 +125,33 @@ cd loja-30-dias
 docker compose up -d --build
 
 # 3. Instale as dependências do PHP e crie o .env
+#    (o .env.example já aponta para os containers: mysql, redis, porta 8000)
 docker compose exec app composer install
 docker compose exec app cp .env.example .env
 docker compose exec app php artisan key:generate
-```
 
-No arquivo `src/.env`, aponte o Laravel para os containers:
-
-```dotenv
-APP_NAME="Loja Laravel"
-APP_URL=http://localhost:8000
-APP_LOCALE=pt_BR
-
-DB_CONNECTION=mysql
-DB_HOST=mysql
-DB_PORT=3306
-DB_DATABASE=loja
-DB_USERNAME=loja
-DB_PASSWORD=secret
-
-REDIS_HOST=redis
-REDIS_PORT=6379
-```
-
-```bash
-# 4. Crie as tabelas e abra a loja
-docker compose exec app php artisan migrate
+# 4. Crie as tabelas e encha a loja de produtos de teste
+#    (se der "Connection refused", o MySQL ainda está ligando: espere 20 segundos e rode de novo)
+docker compose exec app php artisan migrate --seed
 ```
 
 Pronto: **http://localhost:8000** 🎉
 
-O que já dá para abrir (até a Aula 04):
+O que já dá para abrir (até a Aula 11):
 
 | Endereço | O que mostra |
 |---|---|
-| `/home` | Home da loja, com título vindo do controller |
-| `/produtos` | Lista de produtos (por enquanto num array, no Dia 06 vão para o banco) |
-| `/produtos/cafeteira-eletrica` | Página de um produto, pelo **slug** |
-| `/sobre` | Página Sobre, criada ao vivo pelo assistente Homer |
+| `/` | Home com banner, departamentos e o carrossel "Destaques da semana" |
+| `/produtos` | Vitrine com os produtos do banco, em grid e com paginação |
+| `/produtos?departamento=cozinha` | Vitrine filtrada por departamento |
+| `/produtos/1` | Página de um produto |
+| `/sobre` | Página Sobre |
 
 > **Dentro x fora do Docker.** O Laravel fala com o banco por `mysql:3306` (rede interna do Docker).
-> O seu editor (PhpStorm, DBeaver, VS Code) conecta de fora, por **`127.0.0.1:3307`**, usuário `loja` e senha `secret`.
+> O seu editor (PhpStorm, DBeaver, VS Code) conecta de fora, por **`127.0.0.1:3306`**, usuário `loja` e senha `secret`.
+
+> **Quer o código de uma aula específica?** Cada aula é um commit (`Dia 10: ...`, `Dia 11: ...`).
+> Veja a lista com `git log --oneline` e volte para uma aula com `git checkout <código do commit>`.
 
 ### Atalho usado nas aulas
 
