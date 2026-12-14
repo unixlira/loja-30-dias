@@ -659,3 +659,239 @@ h2 {
         padding: 56px 0;
     }
 }
+
+/* =========================================================
+   Navbar e menu hambúrguer (Aula 10)
+   Fica no FINAL do arquivo: passa por cima do CSS antigo do topo
+   ========================================================= */
+
+/* O topo gruda no alto da tela quando a página rola */
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--grafite);
+    color: var(--branco);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.topo .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+/* Logo: a imagem e o nome lado a lado */
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+.logo img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    margin-right: 10px;
+}
+
+.logo span {
+    color: var(--laranja);
+}
+
+/* No computador: os links lado a lado, com cara de botão */
+.menu {
+    display: flex;
+    gap: 8px;
+}
+
+.menu a {
+    margin-left: 0;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 1rem;
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    opacity: 1;
+    color: var(--laranja);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* O botão de 3 risquinhos fica escondido no computador */
+.menu-botao {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 44px;
+    height: 44px;
+    padding: 12px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-botao span {
+    display: block;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--branco);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Celular: até 768px */
+@media (max-width: 768px) {
+    /* Aparece o botão */
+    .menu-botao {
+        display: flex;
+    }
+
+    /* O menu vira uma gaveta embaixo do topo, fechada */
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 24px 16px;
+        background: var(--grafite);
+        border-bottom: 4px solid var(--laranja);
+    }
+
+    .menu a {
+        margin-left: 0;
+        padding: 14px 8px;
+        font-size: 1.05rem;
+        border-radius: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* O JavaScript coloca a classe menu-aberto no topo: a gaveta aparece */
+    .topo.menu-aberto .menu {
+        display: flex;
+    }
+
+    /* E os 3 risquinhos viram um X */
+    .menu-aberto .menu-botao span:nth-child(1) {
+        transform: translateY(8.5px) rotate(45deg);
+    }
+
+    .menu-aberto .menu-botao span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-aberto .menu-botao span:nth-child(3) {
+        transform: translateY(-8.5px) rotate(-45deg);
+    }
+}
+
+
+/* =========================================================
+   Hero da home (Aula 10)
+   ========================================================= */
+.hero {
+    background: var(--grafite);
+    color: var(--branco);
+    padding: 64px 0 72px;
+    border-bottom: 6px solid var(--laranja);
+    overflow: hidden;
+}
+
+/* Duas colunas: texto à esquerda, imagem à direita */
+.hero-grade {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 520px;
+    margin-bottom: 32px;
+    font-size: 1.15rem;
+    color: #c9ced6;
+}
+
+.hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+/* Botão só com a borda (o .botao já existe no CSS) */
+.botao-contorno {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    padding: 14px 34px;
+}
+
+.botao-contorno:hover {
+    background: transparent;
+    border-color: var(--laranja);
+    color: var(--laranja);
+}
+
+/* Os selinhos com ✔ laranja */
+.hero-selos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    list-style: none;
+    font-size: 0.95rem;
+    color: #c9ced6;
+}
+
+.hero-selos li::before {
+    content: "✔";
+    margin-right: 8px;
+    font-weight: 700;
+    color: var(--laranja);
+}
+
+.hero-imagem {
+    justify-self: center;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+}
+
+/* Celular: uma coluna só */
+@media (max-width: 768px) {
+    .hero {
+        padding: 40px 0 56px;
+    }
+
+    .hero-grade {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .hero-acoes .botao {
+        flex: 1;
+        padding-left: 12px;
+        padding-right: 12px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .hero-imagem {
+        max-width: 300px;
+    }
+}

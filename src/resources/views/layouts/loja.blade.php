@@ -6,6 +6,8 @@
     <title>@yield('title', 'Inicio') · {{ config('app.name') }}</title>
     {{-- O CSS da loja inteira, servido direto da pasta public --}}
     <link rel="stylesheet" href="{{ asset('css/loja.css') }}">
+    {{-- O JavaScript da loja; o defer espera a página carregar antes de rodar --}}
+    <script src="{{ asset('js/loja.js') }}" defer></script>
 </head>
 <body>
 

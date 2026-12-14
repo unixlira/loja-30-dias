@@ -3,15 +3,14 @@
 @section('titulo', 'Início')
 
 @section('content')
-    <section class="abertura">
-        <div class="container">
-            <span class="etiqueta">{{ $titulo }}</span>
-            <h1>Tudo o que você precisa para sua casa.</h1>
-            <p>Utilidades e ferramentas escolhidas a dedo, com entrega rápida para todo o Brasil.</p>
-            <p class="acoes">
-                <a href="{{ route('produtos.index') }}" class="botao botao-laranja">Ver produtos</a>
-                <a href="{{ route('sobre') }}" class="botao">Sobre a loja</a>
-            </p>
+    <section class="hero">
+        <div class="container-fluid">
+            <img
+                class="image-fluid"
+                src="{{ asset('/img/loja_ferramentas_mooca_perto_de_mim_hero.png') }}"
+                alt="Imagem Inicial Homem ferramentas descritivo"
+                width="100%"
+            >
         </div>
     </section>
 @endsection
