@@ -1386,3 +1386,74 @@ h2 {
     background: #fdf1e8;
     margin-bottom: 8px;
 }
+
+/* =========================================================
+   Busca de produtos (Aula 15)
+   Fica no FINAL do arquivo
+   ========================================================= */
+
+/* O campo ocupa o espaço que sobra entre o logo e o menu */
+.busca {
+    flex: 1;
+    display: flex;
+    max-width: 420px;
+    margin: 0 24px;
+}
+
+.busca input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 8px 0 0 8px;
+    font: inherit;
+    font-size: 0.95rem;
+}
+
+.busca button {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    border: 0;
+    border-radius: 0 8px 8px 0;
+    background: var(--laranja);
+    color: var(--branco);
+    cursor: pointer;
+}
+
+.busca button:hover {
+    background: var(--laranja-escuro);
+}
+
+.busca svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Nenhum resultado: a mensagem ocupa a largura toda da vitrine */
+.busca-vazia {
+    grid-column: 1 / -1;
+    padding: 32px 0;
+}
+
+.busca-vazia p {
+    margin-bottom: 16px;
+}
+
+/* Celular: a busca desce para uma linha própria, embaixo do logo e do botão do menu */
+@media (max-width: 768px) {
+    .topo .container {
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        row-gap: 10px;
+    }
+
+    .busca {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+        margin: 0;
+    }
+}

@@ -140,13 +140,14 @@ docker compose exec app php artisan storage:link
 
 Pronto: **http://localhost:8000** 🎉
 
-O que já dá para abrir (até a Aula 14):
+O que já dá para abrir (até a Aula 15):
 
 | Endereço | O que mostra |
 |---|---|
 | `/` | Home com banner, departamentos e o carrossel "Destaques da semana" |
 | `/produtos` | Vitrine com os produtos do banco, em grid e com paginação |
 | `/produtos?departamento=cozinha` | Vitrine filtrada por departamento |
+| `/produtos?busca=panela` | Busca pelo nome e pela descrição (campo no topo da loja) |
 | `/produtos/jogo-de-panelas` | Página do produto pelo slug: galeria com fotos do storage, estoque e "Veja também" |
 | `/sobre` | Página Sobre |
 

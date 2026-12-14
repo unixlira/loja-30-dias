@@ -5,6 +5,14 @@
             Ferra<span>Kora</span>
         </a>
 
+        {{-- Busca: um formulário GET que manda o texto para a vitrine em ?busca= --}}
+        <form action="{{ route('produtos.index') }}" method="GET" class="busca" role="search">
+            <input type="search" name="busca" value="{{ request('busca') }}" placeholder="O que você procura?" aria-label="Buscar produtos" maxlength="80">
+            <button type="submit" aria-label="Buscar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            </button>
+        </form>
+
         <button class="menu-botao" type="button" aria-label="Abrir Menu" aria-expanded="false" aria-controls="menu">
             <span></span>
             <span></span>

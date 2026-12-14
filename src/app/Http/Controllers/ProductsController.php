@@ -13,6 +13,9 @@ class ProductsController extends Controller
         // ?departamento=cozinha na URL filtra pelo slug da categoria; sem ele, lista tudo
         $department = $request->query('departamento');
 
+        // ?busca=panela: o texto digitado no campo de busca do topo, sem espaços nas pontas
+        $search = trim((string) $request->query('busca'));
+
         // Só os produtos ativos, já com a categoria de cada um, em ordem de nome
         // with: a categoria e as fotos vêm junto, sem uma consulta por card
         $products = Product::with(['category', 'images'])
@@ -20,12 +23,21 @@ class ProductsController extends Controller
             ->when($department, function ($query, $slug) {
                 $query->whereHas('category', fn ($category) => $category->where('slug', $slug));
             })
+            // A busca procura no nome e na descrição. O where com função agrupa os dois
+            // entre parênteses: (nome LIKE ... OR descrição LIKE ...) AND active = 1
+            ->when($search, function ($query, $term) {
+                $query->where(function ($query) use ($term) {
+                    $query->where('name', 'like', "%{$term}%")
+                        ->orWhere('description', 'like', "%{$term}%");
+                });
+            })
             ->orderBy('name')
             ->paginate(12)
             ->withQueryString();
 
         return view('products.index', [
             'products' => $products,
+            'search' => $search,
         ]);
     }
 
