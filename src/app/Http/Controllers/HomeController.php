@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Category;
+use App\Models\Product;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -11,13 +12,21 @@ class HomeController extends Controller
     {
         $titulo = "Bem-Vindo à Loja Ferrakora";
 
-        return view('home.index', compact('titulo'));
+        // Os departamentos da loja, em ordem alfabética
+        $categories = Category::orderBy('name')->get();
+
+        // 8 produtos ativos sorteados para os destaques da semana
+        $highlights = Product::with('category')
+            ->where('active', true)
+            ->inRandomOrder()
+            ->take(8)
+            ->get();
+
+        return view('home.index', compact('titulo', 'categories', 'highlights'));
     }
 
     public function sobre(): View
     {
         return view('sobre');
     }
-
-
 }

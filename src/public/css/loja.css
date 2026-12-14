@@ -895,3 +895,224 @@ h2 {
         max-width: 300px;
     }
 }
+
+
+/* =========================================================
+   Banner da home (Aula 11)
+   Fica no FINAL do arquivo: passa por cima do .hero da Aula 10
+   ========================================================= */
+
+/* Sem padding nem faixa: o banner encosta no topo e nas laterais */
+.hero {
+    padding: 0;
+    border-bottom: 0;
+    background: var(--grafite);
+}
+
+.hero a {
+    display: block;
+}
+
+/* A imagem ocupa toda a largura e a altura acompanha (2160x720 = 3 por 1) */
+.hero-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* No celular a imagem inteira ficaria baixinha: fixa a altura e
+   mostra só o lado esquerdo, onde estão o texto e o botão */
+@media (max-width: 768px) {
+    .hero-banner {
+        height: 240px;
+        object-fit: cover;
+        object-position: left center;
+    }
+}
+
+
+/* =========================================================
+   Home: departamentos e destaques da semana (Aula 11)
+   Fica no FINAL do arquivo
+   ========================================================= */
+
+/* ---------- Departamentos: círculos lado a lado ---------- */
+.departamentos {
+    padding: 48px 0;
+    background: var(--branco);
+    text-align: center;
+}
+
+.departamentos h2 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+}
+
+.departamentos-lista {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    overflow-x: auto;
+    padding: 4px 0 8px;
+}
+
+.departamento {
+    flex: 0 0 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* A imagem quadrada vira círculo com border-radius: 50% */
+.departamento img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--grafite);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.departamento:hover {
+    color: var(--laranja);
+}
+
+.departamento:hover img {
+    transform: translateY(-4px);
+    border-color: var(--laranja);
+}
+
+/* ---------- Destaques da semana: faixa com degradê e carrossel ---------- */
+.destaques {
+    padding: 64px 0;
+    background: linear-gradient(100deg, var(--grafite) 0%, #3b2a20 40%, var(--laranja) 80%, #ffd9c2 100%);
+    color: var(--branco);
+}
+
+/* Texto com 300px à esquerda; o carrossel fica com o resto */
+.destaques-grade {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+}
+
+.destaques h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.destaques-texto p {
+    color: #e7e9ec;
+}
+
+.carrossel {
+    position: relative;
+}
+
+/* O trilho rola de lado e "encaixa" um card de cada vez */
+.carrossel-trilho {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 4px 4px 12px;
+    scrollbar-width: none;
+}
+
+.carrossel-trilho::-webkit-scrollbar {
+    display: none;
+}
+
+.card-destaque {
+    flex: 0 0 220px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--branco);
+    color: var(--grafite);
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+}
+
+.card-destaque:hover {
+    transform: translateY(-4px);
+}
+
+.card-destaque img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 6px;
+}
+
+.card-destaque strong {
+    min-height: 2.6em;
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+.card-destaque .preco {
+    font-weight: 700;
+}
+
+/* As setas redondas nas pontas do carrossel */
+.carrossel-seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--branco);
+    color: var(--grafite);
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.carrossel-seta:hover {
+    background: var(--laranja);
+    color: var(--branco);
+}
+
+.carrossel-anterior {
+    left: -18px;
+}
+
+.carrossel-proximo {
+    right: -18px;
+}
+
+/* ---------- Celular: até 768px ---------- */
+@media (max-width: 768px) {
+    /* Os círculos começam da esquerda e rolam de lado */
+    .departamentos-lista {
+        justify-content: flex-start;
+    }
+
+    .destaques-grade {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    /* No celular o cliente arrasta com o dedo: setas escondidas */
+    .card-destaque {
+        flex-basis: 70%;
+    }
+
+    .carrossel-seta {
+        display: none;
+    }
+}

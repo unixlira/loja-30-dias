@@ -41,3 +41,36 @@ function startMenu() {
 }
 
 startMenu();
+
+
+// Carrossel dos destaques da home (Aula 11)
+function startCarousel() {
+    const carousel = document.querySelector('.carrossel');
+
+    // Página sem carrossel? Não faz nada
+    if (!carousel) {
+        return;
+    }
+
+    const track = carousel.querySelector('.carrossel-trilho');
+
+    // Anda um card para o lado pedido: 1 = próximo, -1 = anterior
+    function move(direction) {
+        const card = track.querySelector('.card-destaque');
+        const step = card.offsetWidth + 16;
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+
+        // Chegou no último e clicou em próximo? Volta para o começo
+        if (direction === 1 && atEnd) {
+            track.scrollTo({ left: 0, behavior: 'smooth' });
+            return;
+        }
+
+        track.scrollBy({ left: step * direction, behavior: 'smooth' });
+    }
+
+    carousel.querySelector('.carrossel-proximo').addEventListener('click', () => move(1));
+    carousel.querySelector('.carrossel-anterior').addEventListener('click', () => move(-1));
+}
+
+startCarousel();
