@@ -137,7 +137,7 @@ docker compose exec app php artisan migrate --seed
 
 Pronto: **http://localhost:8000** 🎉
 
-O que já dá para abrir (até a Aula 11):
+O que já dá para abrir (até a Aula 12):
 
 | Endereço | O que mostra |
 |---|---|

@@ -1116,3 +1116,154 @@ h2 {
         display: none;
     }
 }
+
+/* =========================================================
+   Benefícios e rodapé completo (Aula 12)
+   Fica no FINAL do arquivo: passa por cima do CSS antigo do .rodape
+   ========================================================= */
+
+/* ---------- Benefícios: 4 cartões com ícone ---------- */
+.beneficios {
+    padding: 40px 0;
+}
+
+.beneficios-lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.beneficio {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 20px;
+    border-radius: 12px;
+    background: var(--branco);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.beneficio-icone {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--grafite);
+    color: var(--laranja);
+}
+
+.beneficio-icone svg {
+    width: 24px;
+    height: 24px;
+}
+
+.beneficio h3 {
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.beneficio p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--cinza);
+}
+
+
+
+.rodape {
+    padding: 56px 0 28px;
+    background: var(--grafite);
+    color: #c9ced6;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.rodape-logo {
+    display: inline-flex;
+    margin-bottom: 32px;
+    color: var(--branco);
+}
+
+.rodape-colunas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.rodape h3 {
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--branco);
+}
+
+.rodape ul {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+}
+
+.rodape a {
+    text-decoration: none;
+}
+
+.rodape a:hover {
+    color: var(--laranja);
+}
+
+/* As formas de pagamento viram etiquetas brancas */
+.rodape .pagamentos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pagamentos li {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--branco);
+    color: var(--grafite);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.rodape-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    color: #9aa3ad;
+}
+
+.redes {
+    display: flex;
+    gap: 16px;
+}
+
+.redes svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Tablet: os benefícios ficam 2 a 2 */
+@media (max-width: 900px) {
+    .beneficios-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Celular: tudo numa coluna só */
+@media (max-width: 768px) {
+    .beneficios-lista,
+    .rodape-colunas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
