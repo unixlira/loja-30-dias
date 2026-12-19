@@ -42,5 +42,13 @@ services:
     ports:
       - "6380:6379"
 
+  # Mailpit: pega todo e-mail que a loja manda e mostra no navegador (localhost:8025)
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: loja_mailpit
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
 volumes:
   mysql_dados:

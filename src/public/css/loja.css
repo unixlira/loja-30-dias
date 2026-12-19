@@ -1594,3 +1594,18 @@ h2 {
 .menu a.conta-link {
     border: 1px solid var(--laranja);
 }
+
+/* =========================================================
+   Esqueci minha senha (Aula 17)
+   Fica no FINAL do arquivo
+   ========================================================= */
+
+/* O link fica à direita, logo abaixo da senha */
+.esqueci {
+    display: block;
+    margin: -8px 0 16px;
+    text-align: right;
+    font-size: 0.9rem;
+    color: var(--laranja);
+    font-weight: 600;
+}

@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\ResetPasswordController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -26,6 +28,12 @@ Route::middleware('guest')->group(function () {
     // O nome "login" é o que o middleware auth procura para mandar quem não entrou
     Route::get('/entrar', [LoginController::class, 'create'])->name('login');
     Route::post('/entrar', [LoginController::class, 'store']);
+
+    // Esqueci minha senha: os nomes password.* são os que o Laravel usa no link do e-mail
+    Route::get('/esqueci-senha', [ForgotPasswordController::class, 'create'])->name('password.request');
+    Route::post('/esqueci-senha', [ForgotPasswordController::class, 'store'])->name('password.email');
+    Route::get('/redefinir-senha/{token}', [ResetPasswordController::class, 'create'])->name('password.reset');
+    Route::post('/redefinir-senha', [ResetPasswordController::class, 'store'])->name('password.update');
 });
 
 // Área do cliente: só para quem está logado (auth)

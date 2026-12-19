@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\WelcomeMail;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 
 class RegisterController extends Controller
 {
@@ -36,6 +38,9 @@ class RegisterController extends Controller
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
+
+        // E-mail de boas-vindas (cai no Mailpit enquanto a loja roda no Docker)
+        Mail::to($user)->send(new WelcomeMail($user));
 
         // Loga o cliente novo e troca o id da sessão
         Auth::login($user);
