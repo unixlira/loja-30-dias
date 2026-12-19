@@ -62,7 +62,7 @@
                     <aside class="carrinho-resumo">
                         <h2>Resumo</h2>
                         <p>Total <strong>R$ {{ number_format($total, 2, ',', '.') }}</strong></p>
-                        <span class="botao botao-laranja">Finalizar compra</span>
+                        <a href="{{ route('checkout') }}" class="botao botao-laranja">Finalizar compra</a>
                         <a href="{{ route('produtos.index') }}" class="carrinho-continuar">Continuar comprando</a>
                     </aside>
                 </div>

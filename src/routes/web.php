@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
@@ -47,4 +48,9 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/minha-conta', [AccountController::class, 'index'])->name('minha-conta');
     Route::post('/sair', [LoginController::class, 'destroy'])->name('sair');
+
+    // Checkout: precisa estar logado (quem não está vai para o login e volta para cá)
+    Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout');
+    Route::post('/checkout', [CheckoutController::class, 'store']);
+    Route::get('/pedidos/{order}', [CheckoutController::class, 'show'])->name('pedidos.show');
 });

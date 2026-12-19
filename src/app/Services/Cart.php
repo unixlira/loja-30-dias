@@ -49,6 +49,12 @@ class Cart
         session([self::KEY => $items]);
     }
 
+    // Esvazia o carrinho (depois que o pedido é gravado)
+    public function clear(): void
+    {
+        session()->forget(self::KEY);
+    }
+
     // Total de unidades: é o número do contador no topo
     public function count(): int
     {

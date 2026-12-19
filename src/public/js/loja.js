@@ -97,3 +97,46 @@ function startGallery() {
 }
 
 startGallery();
+
+// CEP: ao sair do campo, busca o endereço no ViaCEP e preenche o formulário (Aula 19)
+function startZipcode() {
+    const input = document.querySelector('[data-cep]');
+
+    // Página sem campo de CEP? Não faz nada
+    if (!input) {
+        return;
+    }
+
+    const form = input.closest('form');
+
+    input.addEventListener('blur', async () => {
+        // Só os números: 01310-100 vira 01310100
+        const zipcode = input.value.replace(/\D/g, '');
+
+        if (zipcode.length !== 8) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`https://viacep.com.br/ws/${zipcode}/json/`);
+            const address = await response.json();
+
+            // CEP que não existe volta { erro: true }
+            if (address.erro) {
+                return;
+            }
+
+            form.street.value = address.logradouro;
+            form.district.value = address.bairro;
+            form.city.value = address.localidade;
+            form.state.value = address.uf;
+
+            // O cursor já vai para o número
+            form.number.focus();
+        } catch (error) {
+            // Sem internet ou ViaCEP fora do ar: o cliente preenche na mão
+        }
+    });
+}
+
+startZipcode();
