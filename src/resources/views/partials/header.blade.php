@@ -23,6 +23,13 @@
             <a href="{{ route('home') }}" @class(['ativo' => request()->routeIs('home')])>Início</a>
             <a href="{{ route('produtos.index') }}" @class(['ativo' => request()->routeIs('produtos.*')])>Produtos</a>
             <a href="{{ route('sobre') }}" @class(['ativo' => request()->routeIs('sobre')])>Sobre</a>
+
+            {{-- @auth: só para quem está logado; @else: para visitante --}}
+            @auth
+                <a href="{{ route('minha-conta') }}" @class(['conta-link', 'ativo' => request()->routeIs('minha-conta')])>Minha conta</a>
+            @else
+                <a href="{{ route('login') }}" @class(['conta-link', 'ativo' => request()->routeIs('login', 'cadastro')])>Entrar</a>
+            @endauth
         </nav>
     </div>
 </header>

@@ -1457,3 +1457,140 @@ h2 {
         margin: 0;
     }
 }
+
+/* =========================================================
+   Cadastro, login e minha conta (Aula 16)
+   Fica no FINAL do arquivo
+   ========================================================= */
+
+/* A caixa branca centralizada */
+.conta {
+    padding: 56px 0 72px;
+}
+
+.conta-caixa {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 36px 32px;
+    background: var(--branco);
+    border-radius: 12px;
+    border-top: 5px solid var(--laranja);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.conta-caixa h1 {
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.conta-intro {
+    color: var(--cinza);
+    margin-bottom: 24px;
+}
+
+/* Cada campo: o rótulo em cima, o input embaixo */
+.campo {
+    display: block;
+    margin-bottom: 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.campo input {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 14px;
+    border: 1px solid #d5d8dd;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 400;
+}
+
+.campo input:focus {
+    outline: 2px solid var(--laranja);
+    border-color: transparent;
+}
+
+/* Erro de validação: borda vermelha e a mensagem embaixo */
+.campo input.com-erro {
+    border-color: #d93025;
+}
+
+.erro {
+    display: block;
+    margin-top: 4px;
+    color: #d93025;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.lembrar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.conta-caixa .botao {
+    width: 100%;
+    border: 0;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.conta-troca {
+    margin-top: 20px;
+    text-align: center;
+    color: var(--cinza);
+}
+
+.conta-troca a {
+    color: var(--laranja);
+    font-weight: 700;
+}
+
+/* Mensagem verde de sucesso (o ->with('sucesso') do controller) */
+.aviso-sucesso {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #e6f4ea;
+    color: #1e7b34;
+    font-weight: 600;
+}
+
+/* Os dados do cliente em duas colunas: rótulo e valor */
+.conta-dados {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    margin-bottom: 28px;
+}
+
+.conta-dados dt {
+    color: var(--cinza);
+}
+
+.conta-dados dd {
+    font-weight: 600;
+}
+
+.conta-caixa .botao-sair {
+    background: transparent;
+    color: var(--grafite);
+    border: 2px solid #d5d8dd;
+}
+
+.conta-caixa .botao-sair:hover {
+    background: transparent;
+    border-color: var(--laranja);
+    color: var(--laranja);
+}
+
+/* No topo, o link da conta ganha borda laranja para se destacar */
+.menu a.conta-link {
+    border: 1px solid var(--laranja);
+}
