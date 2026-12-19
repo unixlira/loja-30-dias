@@ -1609,3 +1609,199 @@ h2 {
     color: var(--laranja);
     font-weight: 600;
 }
+
+/* =========================================================
+   Carrinho (Aula 18)
+   Fica no FINAL do arquivo
+   ========================================================= */
+
+/* O ícone no topo com a bolinha laranja do contador */
+.carrinho-link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: 8px;
+    color: var(--branco);
+}
+
+.carrinho-link svg {
+    width: 26px;
+    height: 26px;
+}
+
+.carrinho-contador {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: var(--laranja);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+/* O formulário de comprar na página do produto */
+.comprar {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.comprar input {
+    width: 80px;
+    padding: 12px;
+    border: 1px solid #d5d8dd;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.comprar .botao {
+    border: 0;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* A página do carrinho: itens à esquerda, resumo à direita */
+.carrinho-titulo {
+    margin-bottom: 20px;
+}
+
+.carrinho {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 32px;
+    align-items: start;
+}
+
+.carrinho-itens {
+    list-style: none;
+}
+
+.carrinho-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto auto auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--branco);
+    border-radius: 12px;
+}
+
+.carrinho-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fdf1e8;
+}
+
+.carrinho-info a {
+    display: block;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.carrinho-info span {
+    color: var(--cinza);
+    font-size: 0.9rem;
+}
+
+/* − 2 + */
+.quantidade {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantidade button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #d5d8dd;
+    border-radius: 8px;
+    background: var(--branco);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.quantidade button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.carrinho-subtotal {
+    white-space: nowrap;
+}
+
+.carrinho-remover {
+    border: 0;
+    background: none;
+    color: #d93025;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.carrinho-resumo {
+    padding: 24px;
+    background: var(--branco);
+    border-radius: 12px;
+    border-top: 5px solid var(--laranja);
+}
+
+.carrinho-resumo p {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0 20px;
+    font-size: 1.1rem;
+}
+
+.carrinho-resumo .botao {
+    display: block;
+    text-align: center;
+}
+
+.carrinho-continuar {
+    display: block;
+    margin-top: 14px;
+    text-align: center;
+    color: var(--laranja);
+    font-weight: 600;
+}
+
+.carrinho-vazio {
+    padding: 40px 0;
+}
+
+.carrinho-vazio p {
+    margin-bottom: 16px;
+}
+
+/* Celular: resumo embaixo e o item em duas linhas */
+@media (max-width: 768px) {
+    .carrinho {
+        grid-template-columns: 1fr;
+    }
+
+    .carrinho-item {
+        grid-template-columns: 64px 1fr auto;
+    }
+
+    /* A foto ocupa as duas linhas; embaixo ficam o subtotal e o remover */
+    .carrinho-item img {
+        grid-row: span 2;
+        width: 64px;
+        height: 64px;
+    }
+
+    .carrinho-link {
+        margin-left: auto;
+    }
+}

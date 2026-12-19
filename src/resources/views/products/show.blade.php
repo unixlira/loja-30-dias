@@ -46,7 +46,12 @@
                     <p>{{ $product->description }}</p>
 
                     @if ($product->stock > 0)
-                        <a href="#" class="botao botao-laranja">Comprar</a>
+                        {{-- POST para o carrinho, com a quantidade escolhida --}}
+                        <form action="{{ route('carrinho.store', $product) }}" method="POST" class="comprar">
+                            @csrf
+                            <input type="number" name="quantity" value="1" min="1" max="{{ $product->stock }}" aria-label="Quantidade">
+                            <button type="submit" class="botao botao-laranja">Adicionar ao carrinho</button>
+                        </form>
                     @else
                         <span class="botao botao-desativado">Indisponível</span>
                     @endif

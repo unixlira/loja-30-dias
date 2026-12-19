@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Services\Cart;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -32,6 +34,11 @@ class AppServiceProvider extends ServiceProvider
                 ->action('Criar nova senha', $url)
                 ->line('O link vale por 60 minutos. Se não foi você, ignore este e-mail: sua senha continua a mesma.')
                 ->salutation('Equipe FerraKora');
+        });
+
+        // Toda vez que o header for desenhado, ele recebe o número de itens do carrinho
+        View::composer('partials.header', function ($view) {
+            $view->with('cartCount', app(Cart::class)->count());
         });
     }
 }

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
@@ -19,6 +20,12 @@ Route::get('/produtos',[ProductsController::class, 'index'])->name('produtos.ind
 Route::get('/produtos/{product:slug}',[ProductsController::class, 'show'])
     ->where('product', '[A-Za-z0-9\-\_]+')
     ->name('produtos.show');
+
+// Carrinho: aberto para todo mundo, logado ou não. O {product:slug} acha o produto pelo slug
+Route::get('/carrinho', [CartController::class, 'index'])->name('carrinho.index');
+Route::post('/carrinho/{product:slug}', [CartController::class, 'store'])->name('carrinho.store');
+Route::patch('/carrinho/{product:slug}', [CartController::class, 'update'])->name('carrinho.update');
+Route::delete('/carrinho/{product:slug}', [CartController::class, 'destroy'])->name('carrinho.destroy');
 
 // Cadastro e login: só para quem NÃO está logado (guest)
 Route::middleware('guest')->group(function () {
